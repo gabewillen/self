@@ -1482,8 +1482,10 @@ function writeIntegrityReceipt(integrity, extra = {}) {
 }
 
 const ROUTER_DIRECTIVE =
-  "- ALWAYS enter through the `self` router skill. Run it first on every request, before " +
-  "planning or answering, and let it choose the role: any parentless main agent is a root " +
+  "- ALWAYS enter through the `self` router skill on every request, before planning or answering. " +
+  "Read each needed skill and reference once, then reuse it while current in context. " +
+  "Reload only missing or stale instructions. Let the router choose the role: " +
+  "any parentless main agent is a root " +
   "orchestrator (self-orchestrate); subagents are self-implement (or a single blind-lane " +
   "MDScript); explicit routes include self-watch, self-goal, self-automate, self-learn, " +
   "self-troubleshoot (red repro, root cause, fix, rerun), self-voice, and self-unwatch; " +
@@ -1497,6 +1499,7 @@ const ROUTER_BLOCK_END = "<!-- /self-agents:router -->";
  * rather than silently rewritten away.
  */
 const SHIPPED_DIRECTIVES = [
+  "- ALWAYS enter through the `self` router skill. Run it first on every request, before planning or answering, and let it choose the role: any parentless main agent is a root orchestrator (self-orchestrate); subagents are self-implement (or a single blind-lane MDScript); explicit routes include self-watch, self-goal, self-automate, self-learn, self-troubleshoot (red repro, root cause, fix, rerun), self-voice, and self-unwatch; HSM is a self-review lane.",
   "- ALWAYS enter through the `gabe` router skill. Run it first on every request, before planning or answering, and let it choose the role: any parentless main agent is a root orchestrator (gabe-orchestrate); subagents are gabe-implement (or a single blind-lane MDScript); explicit routes cover gabe-watch, gabe-goal, and gabe-automate; HSM is a gabe-review lane.",
   "- ALWAYS enter through the `gabe` router skill. Run it first on every request, before planning or answering, and let it choose the role: any parentless main agent is a root orchestrator (gabe-orchestrate); subagents are gabe-implement (or a single blind-lane MDScript); explicit routes cover gabe-watch, gabe-goal, gabe-automate, and gabe-learn (MDScript only); HSM is a gabe-review lane.",
   "- ALWAYS enter through the `gabe` router skill. Run it first on every request, before planning or answering, and let it choose the role: any parentless main agent is a root orchestrator (gabe-orchestrate); subagents are gabe-implement (or a single blind-lane MDScript); explicit routes cover gabe-watch, gabe-goal, gabe-hsm-review, and gabe-automate.",

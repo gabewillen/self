@@ -1,6 +1,6 @@
 # self
 
-**Living agent skills.** Not a one-shot library: a pack agents load every turn, run as MDScript, and keep updating from **user** corrections so future agents inherit better defaults.
+**Living agent skills.** Agents route every request through `self` and reuse the skills and references already in context. They read a file only when its instructions are missing or stale. The pack runs as MDScript and evolves through **user** corrections.
 
 Install once; agents route through `self`, execute workflows, learn at stop, and write durable rules back into project or global skills. The source of truth is a git checkout agents edit in place.
 

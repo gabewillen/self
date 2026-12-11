@@ -1,6 +1,6 @@
 ---
 name: self
-description: "ALWAYS use this skill for EVERY request first, before planning or answering, so it can route the role: main agents that are not subagents are orchestrate; subagents are implement (or one blind-lane MDScript); explicit /self-watch, /self-unwatch, /self-goal, /self-automate, /self-learn, /self-troubleshoot, and /self-voice still route first (/self-learn is a user-invoked skill and never runs from a hook; /self-voice and /self-troubleshoot are skills whose bodies live in a linked MDScript; self-common is shared MDScripts/hooks, not a skill); HSM is a review blind lane not a separate skill; review composition stays on the composing process with per-lane fanout only."
+description: "Route every request through self before planning or answering. Reuse this skill from context. Read it only when missing or stale. Roles: main agents that are not subagents are orchestrate; subagents are implement (or one blind-lane MDScript); explicit /self-watch, /self-unwatch, /self-goal, /self-automate, /self-learn, /self-troubleshoot, and /self-voice still route first (/self-learn is a user-invoked skill and never runs from a hook; /self-voice and /self-troubleshoot are skills whose bodies live in a linked MDScript; self-common is shared MDScripts/hooks, not a skill); HSM is a review blind lane not a separate skill; review composition stays on the composing process with per-lane fanout only."
 ---
 
 <!-- mdscript: use the mdscript-exec skill or read [spec.md](https://raw.githubusercontent.com/gabewillen/mdscript/main/spec.md) -->
@@ -23,7 +23,9 @@ description: "ALWAYS use this skill for EVERY request first, before planning or 
 * if `{{agent_position}}` is empty
   * [Detect Agent Position](#detect-agent-position)
 
-* read [boundaries.md](references/boundaries.md) and hold every boundary it names for the routed role
+* reuse the router, role skills, references, and workflows already in context across turns
+* read only missing or stale instructions, including any lost during compaction
+* apply [boundaries.md](references/boundaries.md) to the routed role
 
 * ask "What would the user do?" from the current request, active local instructions, current evidence, and this installed skill family
 
@@ -105,7 +107,7 @@ description: "ALWAYS use this skill for EVERY request first, before planning or 
 * if `{{skills_root}}/{{self_role}}/SKILL.md` does not exist
   * stop and report the missing skill path and that the pack needs reinstalling
 
-* run `/mdscript-exec {{skills_root}}/{{self_role}}/SKILL.md`
+* run `/mdscript-exec {{skills_root}}/{{self_role}}/SKILL.md` using the current instructions in context
 
 * carry `{{self_role}}`, `{{agent_position}}`, `{{is_root_orchestrator}}`, `{{parent_agent}}`, `{{parent_reporting_path}}`, and `{{can_spawn_subagents}}` into the routed skill
 

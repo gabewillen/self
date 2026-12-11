@@ -46,6 +46,21 @@ function check(name, ok, detail) {
   console.error(`not ok   ${name}${detail ? ` (${detail})` : ""}`);
 }
 
+check(
+  "route every request while reusing current instructions",
+  mod.ROUTER_DIRECTIVE.includes("every request, before planning or answering") &&
+    mod.ROUTER_DIRECTIVE.includes("Read each needed skill and reference once") &&
+    mod.ROUTER_DIRECTIVE.includes("reuse it while current in context") &&
+    mod.ROUTER_DIRECTIVE.includes("Reload only missing or stale instructions"),
+);
+
+const PREVIOUS_DIRECTIVE = "- ALWAYS enter through the `self` router skill. Run it first on every request, before planning or answering, and let it choose the role: any parentless main agent is a root orchestrator (self-orchestrate); subagents are self-implement (or a single blind-lane MDScript); explicit routes include self-watch, self-goal, self-automate, self-learn, self-troubleshoot (red repro, root cause, fix, rerun), self-voice, and self-unwatch; HSM is a self-review lane.";
+const migrated = mod.applyRouterDirective(PREVIOUS_DIRECTIVE + "\n", block);
+check(
+  "replace the previous unmarked directive with the new managed wording",
+  migrated.body.includes(block) && !migrated.body.includes(PREVIOUS_DIRECTIVE),
+);
+
 const USER_LINE = "never push to main";
 // Verbatim wordings this pack shipped before the current one.
 const OLD_SELF_DIRECTIVE =

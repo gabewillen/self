@@ -2,8 +2,8 @@
 
 ## Load Operating Context
 
-* re-read the calling role skill before meaningful orchestration, delegation, implementation, review, public mutation, publication, final recommendation, or resumed goal work
-* read the relevant installed skill references first, including linked common workflows and role workflows
+* reuse the calling role skill, relevant references, and linked workflows already in context
+* read only the missing or stale parts before acting
 * decide "What would the user do?" from the current request, active local instructions, current evidence, and the installed skill context
 * if the installed skill context is sufficient for the current objective
   * continue from the skill contract and the current live source of truth
